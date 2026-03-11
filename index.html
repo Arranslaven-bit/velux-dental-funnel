@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Velux Dental -- Missing Teeth? Discover the Permanent Solution</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Zodiak:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* === BRAND TOKENS === */
+    :root {
+      --primary-darker:   #1d2224;
+      --primary-dark:     #304046;
+      --primary:          #627073;
+      --primary-medium:   #527077;
+      --primary-light:    #7e949a;
+      --primary-soft:     #d5dbdd;
+      --primary-soft-light: #eeefef;
+      --secondary:        #7cbeca;
+      --cta:              #9aacb1;
+      --cta-hover:        #527077;
+      --body-gray:        #f6f5f1;
+      --gold-light:       #f3d88d;
+      --gold-dark:        #d8b85f;
+      --text:             #383d46;
+      --white:            #ffffff;
+      --overlay:          rgba(29,34,36,0.80);
+    }
+
+    /* === RESET === */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--text);
+      background: var(--white);
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+
+    /* === SCROLL ANIMATIONS === */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .fade-up.delay-1 { transition-delay: 0.12s; }
+    .fade-up.delay-2 { transition-delay: 0.24s; }
+    .fade-up.delay-3 { transition-delay: 0.36s; }
+    .fade-up.delay-4 { transition-delay: 0.48s; }
+
+    /* === ANNOUNCEMENT BAR === */
+    .announcement-bar {
+      background: var(--primary-darker);
+      color: var(--white);
+      text-align: center;
+      padding: 11px 20px;
+      font-size: 13.5px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      line-height: 1.4;
+    }
+    .announcement-bar span {
+      color: var(--gold-light);
+      font-weight: 600;
+    }
+
+    /* === NAV === */
+    .nav {
+      background: var(--white);
+      border-bottom: 1px solid var(--primary-soft);
+      padding: 0 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-logo img {
+      height: 38px;
+      width: auto;
+    }
+    .nav-cta {
+      background: var(--primary-darker);
+      color: var(--white);
+      padding: 11px 26px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      border: none;
+      transition: background 0.2s, transform 0.15s;
+      white-space: nowrap;
+    }
+    .nav-cta:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    /* === HERO === */
+    .hero {
+      background: var(--body-gray);
+      padding: 80px 5% 90px;
+      text-align: center;
+    }
+    .hero-eyebrow {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary-medium);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 6px 18px;
+      border-radius: 100px;
+      margin-bottom: 28px;
+    }
+    .hero h1 {
+      font-family: 'Zodiak', serif;
+      font-size: clamp(32px, 5vw, 58px);
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--primary-darker);
+      max-width: 820px;
+      margin: 0 auto 20px;
+    }
+    .hero h1 em {
+      font-style: normal;
+      color: var(--primary-medium);
+    }
+    .hero-sub {
+      font-size: clamp(16px, 2vw, 19px);
+      color: var(--primary);
+      max-width: 600px;
+      margin: 0 auto 44px;
+      font-weight: 400;
+    }
+
+    /* VIDEO PLACEHOLDER */
+    .video-wrapper {
+      max-width: 800px;
+      margin: 0 auto 40px;
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 24px 64px rgba(29,34,36,0.18);
+    }
+    .video-ratio {
+      position: relative;
+      padding-bottom: 56.25%;
+      background: var(--primary-darker);
+    }
+    .video-inner {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      background: linear-gradient(135deg, var(--primary-darker) 0%, var(--primary-dark) 100%);
+    }
+    .play-btn {
+      width: 80px;
+      height: 80px;
+      background: var(--white);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .video-inner:hover .play-btn {
+      transform: scale(1.08);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.5);
+    }
+    .play-triangle {
+      width: 0;
+      height: 0;
+      border-top: 14px solid transparent;
+      border-bottom: 14px solid transparent;
+      border-left: 24px solid var(--primary-darker);
+      margin-left: 5px;
+    }
+    .video-label {
+      color: var(--white);
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      opacity: 0.9;
+    }
+
+    /* HERO CTA */
+    .btn-primary {
+      display: inline-block;
+      background: var(--primary-darker);
+      color: var(--white);
+      padding: 18px 48px;
+      border-radius: 8px;
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      border: none;
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+      box-shadow: 0 4px 20px rgba(29,34,36,0.25);
+    }
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(29,34,36,0.32);
+    }
+    .btn-secondary-outline {
+      display: inline-block;
+      background: transparent;
+      color: var(--primary-darker);
+      padding: 16px 44px;
+      border-radius: 8px;
+      border: 2px solid var(--primary-darker);
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-secondary-outline:hover {
+      background: var(--primary-darker);
+      color: var(--white);
+    }
+    .hero-micro {
+      margin-top: 16px;
+      font-size: 13px;
+      color: var(--primary);
+      opacity: 0.75;
+    }
+
+    /* === CREDIBILITY BAR === */
+    .credibility-bar {
+      background: var(--primary-darker);
+      padding: 36px 5%;
+    }
+    .cred-grid {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    .cred-item {
+      flex: 1;
+      min-width: 160px;
+      text-align: center;
+      padding: 12px 24px;
+      border-right: 1px solid rgba(255,255,255,0.12);
+    }
+    .cred-item:last-child { border-right: none; }
+    .cred-number {
+      font-family: 'Zodiak', serif;
+      font-size: 34px;
+      font-weight: 700;
+      color: var(--gold-light);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .cred-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: rgba(255,255,255,0.65);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* === SECTION WRAPPER === */
+    .section {
+      padding: 96px 5%;
+    }
+    .section-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .section-tag {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary-medium);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 5px 16px;
+      border-radius: 100px;
+      margin-bottom: 18px;
+    }
+    .section-heading {
+      font-family: 'Zodiak', serif;
+      font-size: clamp(28px, 4vw, 44px);
+      font-weight: 700;
+      color: var(--primary-darker);
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+    .section-sub {
+      font-size: 17px;
+      color: var(--primary);
+      max-width: 620px;
+      margin-bottom: 56px;
+    }
+    .text-center { text-align: center; }
+    .text-center .section-sub { margin-left: auto; margin-right: auto; }
+
+    /* === PAIN SECTION === */
+    .pain-section {
+      background: var(--white);
+    }
+    .pain-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+      margin-top: 48px;
+    }
+    .pain-card {
+      background: var(--body-gray);
+      border-radius: 12px;
+      padding: 36px 28px;
+      border-left: 4px solid var(--secondary);
+    }
+    .pain-icon {
+      width: 44px;
+      height: 44px;
+      background: var(--primary-soft);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+    .pain-icon svg {
+      width: 22px;
+      height: 22px;
+      fill: none;
+      stroke: var(--primary-medium);
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .pain-card h3 {
+      font-family: 'Zodiak', serif;
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--primary-darker);
+      margin-bottom: 10px;
+    }
+    .pain-card p {
+      font-size: 15px;
+      color: var(--primary);
+      line-height: 1.6;
+    }
+
+    /* === SOLUTION SECTION === */
+    .solution-section {
+      background: var(--body-gray);
+    }
+    .solution-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+    .solution-copy p {
+      font-size: 16px;
+      color: var(--primary);
+      line-height: 1.75;
+      margin-bottom: 20px;
+    }
+    .solution-visual {
+      background: var(--primary-darker);
+      border-radius: 16px;
+      padding: 48px 36px;
+      color: var(--white);
+    }
+    .solution-visual h4 {
+      font-family: 'Zodiak', serif;
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 24px;
+      color: var(--gold-light);
+    }
+    .solution-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .solution-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      font-size: 15px;
+      color: rgba(255,255,255,0.85);
+      line-height: 1.55;
+    }
+    .check-icon {
+      width: 22px;
+      height: 22px;
+      min-width: 22px;
+      background: var(--secondary);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+    .check-icon svg {
+      width: 11px;
+      height: 11px;
+      fill: none;
+      stroke: var(--primary-darker);
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* === BENEFITS === */
+    .benefits-section {
+      background: var(--white);
+    }
+    .benefits-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    .benefit-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      padding: 24px 28px;
+      background: var(--body-gray);
+      border-radius: 10px;
+      border: 1px solid var(--primary-soft);
+      transition: box-shadow 0.2s, border-color 0.2s;
+    }
+    .benefit-row:hover {
+      box-shadow: 0 4px 20px rgba(29,34,36,0.07);
+      border-color: var(--primary-light);
+    }
+    .benefit-num {
+      font-family: 'Zodiak', serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--primary-soft);
+      line-height: 1;
+      min-width: 36px;
+    }
+    .benefit-content h4 {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--primary-darker);
+      margin-bottom: 4px;
+    }
+    .benefit-content p {
+      font-size: 14.5px;
+      color: var(--primary);
+      line-height: 1.55;
+    }
+
+    /* === TESTIMONIALS === */
+    .testimonials-section {
+      background: var(--body-gray);
+    }
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+    .testimonial-card {
+      background: var(--white);
+      border-radius: 12px;
+      padding: 32px 28px;
+      box-shadow: 0 2px 16px rgba(29,34,36,0.06);
+      border: 1px solid var(--primary-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .stars {
+      display: flex;
+      gap: 3px;
+    }
+    .star {
+      width: 16px;
+      height: 16px;
+      background: var(--gold-dark);
+      clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+    }
+    .testimonial-quote {
+      font-size: 15px;
+      color: var(--text);
+      line-height: 1.65;
+      font-style: italic;
+    }
+    .testimonial-quote::before { content: '\201C'; }
+    .testimonial-quote::after  { content: '\201D'; }
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      border-top: 1px solid var(--primary-soft-light);
+      padding-top: 18px;
+    }
+    .author-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--primary-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Zodiak', serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--primary-medium);
+      flex-shrink: 0;
+    }
+    .author-name {
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--primary-darker);
+    }
+    .author-detail {
+      font-size: 12.5px;
+      color: var(--primary-light);
+    }
+
+    /* === AUTHORITY SECTION === */
+    .authority-section {
+      background: var(--white);
+    }
+    .authority-grid {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 72px;
+      align-items: start;
+    }
+    .doctor-photo {
+      width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 16px 48px rgba(29,34,36,0.14);
+    }
+    .doctor-photo img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .doctor-copy .section-tag { margin-bottom: 24px; }
+    .doctor-name {
+      font-family: 'Zodiak', serif;
+      font-size: 34px;
+      font-weight: 700;
+      color: var(--primary-darker);
+      margin-bottom: 6px;
+    }
+    .doctor-creds {
+      font-size: 14px;
+      color: var(--primary-light);
+      letter-spacing: 0.04em;
+      margin-bottom: 28px;
+      font-weight: 500;
+    }
+    .doctor-bio {
+      font-size: 16px;
+      color: var(--primary);
+      line-height: 1.75;
+      margin-bottom: 20px;
+    }
+    .credential-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 28px;
+    }
+    .chip {
+      background: var(--primary-soft);
+      color: var(--primary-medium);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 100px;
+      letter-spacing: 0.03em;
+    }
+
+    /* === FINAL CTA === */
+    .final-cta-section {
+      background: var(--primary-darker);
+      padding: 100px 5%;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .final-cta-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 30% 50%, rgba(124,190,202,0.10) 0%, transparent 60%),
+                  radial-gradient(ellipse at 70% 50%, rgba(243,216,141,0.06) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .final-cta-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    .final-cta-inner .section-tag {
+      background: rgba(255,255,255,0.10);
+      color: var(--gold-light);
+    }
+    .final-cta-heading {
+      font-family: 'Zodiak', serif;
+      font-size: clamp(30px, 4.5vw, 50px);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+    .final-cta-sub {
+      font-size: 17px;
+      color: rgba(255,255,255,0.65);
+      margin-bottom: 16px;
+    }
+    .urgency-note {
+      font-size: 14px;
+      color: var(--gold-light);
+      font-weight: 600;
+      margin-bottom: 40px;
+      letter-spacing: 0.02em;
+    }
+    .btn-gold {
+      display: inline-block;
+      background: var(--gold-light);
+      color: var(--primary-darker);
+      padding: 18px 52px;
+      border-radius: 8px;
+      font-size: 17px;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+      box-shadow: 0 4px 24px rgba(243,216,141,0.30);
+    }
+    .btn-gold:hover {
+      background: var(--gold-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(243,216,141,0.40);
+    }
+
+    /* WHAT HAPPENS NEXT */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 64px;
+    }
+    .step-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.10);
+      border-radius: 12px;
+      padding: 32px 24px;
+      text-align: center;
+    }
+    .step-number {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--secondary);
+      color: var(--primary-darker);
+      font-family: 'Zodiak', serif;
+      font-size: 18px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+    }
+    .step-title {
+      font-family: 'Zodiak', serif;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+    .step-desc {
+      font-size: 14px;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.55;
+    }
+
+    /* === FOOTER === */
+    .footer {
+      background: var(--primary-dark);
+      padding: 36px 5%;
+      text-align: center;
+    }
+    .footer-text {
+      font-size: 13px;
+      color: rgba(255,255,255,0.40);
+      line-height: 1.6;
+    }
+    .footer-logo {
+      margin: 0 auto 20px;
+      height: 28px;
+      width: auto;
+      opacity: 0.5;
+      filter: brightness(10);
+    }
+
+    /* === RESPONSIVE === */
+    @media (max-width: 900px) {
+      .solution-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+      .authority-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+      .doctor-photo {
+        max-width: 320px;
+      }
+      .steps-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+      .cred-item {
+        min-width: 140px;
+        border-right: none;
+        border-bottom: 1px solid rgba(255,255,255,0.10);
+        padding: 16px 20px;
+      }
+      .cred-item:last-child { border-bottom: none; }
+    }
+    @media (max-width: 600px) {
+      .nav { padding: 0 4%; }
+      .nav-cta { padding: 9px 18px; font-size: 13px; }
+      .section { padding: 72px 4%; }
+      .hero { padding: 60px 4% 72px; }
+      .pain-grid { grid-template-columns: 1fr; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .steps-grid { grid-template-columns: 1fr; }
+      .cred-grid { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ANNOUNCEMENT BAR -->
+  <div class="announcement-bar">
+    Now Accepting New Patients in Salt Lake City and Syracuse, UT -- <span>Limited Free Consultation Spots Available</span>
+  </div>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <a href="#" class="nav-logo" aria-label="Velux Dental Home">
+      <img src="https://cdn.prod.website-files.com/662fd24e7d7b3600952d6682/6633a261c7fda13ef94fbdb7_velux-logo-lockup-black.svg" alt="Velux Dental" />
+    </a>
+    <a href="#book" class="nav-cta">Book Free Consultation</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="fade-up">
+      <div class="hero-eyebrow">Dental Implants, Salt Lake City and Syracuse, UT</div>
+    </div>
+    <div class="fade-up delay-1">
+      <h1>Missing Teeth Are Costing You More Than Your Smile</h1>
+    </div>
+    <div class="fade-up delay-2">
+      <p class="hero-sub">Watch this short video to discover the permanent, natural-looking solution that over a thousand Utah patients have already trusted at Velux Dental.</p>
+    </div>
+
+    <!-- VIDEO INSIDE HERO -->
+    <div class="fade-up delay-2">
+      <div class="video-wrapper">
+        <div class="video-ratio">
+          <div class="video-inner" role="button" aria-label="Play video">
+            <div class="play-btn">
+              <div class="play-triangle"></div>
+            </div>
+            <p class="video-label">Watch This Short Video First</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fade-up delay-3">
+      <a href="#book" class="btn-primary" id="hero-cta">Book Your Free Consultation</a>
+      <p class="hero-micro">No pressure. No commitment. Just a conversation about your options.</p>
+    </div>
+  </section>
+
+  <!-- CREDIBILITY BAR -->
+  <div class="credibility-bar">
+    <div class="cred-grid">
+      <div class="cred-item fade-up">
+        <div class="cred-number">16+</div>
+        <div class="cred-label">Years in Practice</div>
+      </div>
+      <div class="cred-item fade-up delay-1">
+        <div class="cred-number">2</div>
+        <div class="cred-label">Utah Locations</div>
+      </div>
+      <div class="cred-item fade-up delay-2">
+        <div class="cred-number">4.9</div>
+        <div class="cred-label">Star Rating</div>
+      </div>
+      <div class="cred-item fade-up delay-3">
+        <div class="cred-number">3</div>
+        <div class="cred-label">Specialist Dentists</div>
+      </div>
+      <div class="cred-item fade-up delay-4">
+        <div class="cred-number">Best</div>
+        <div class="cred-label">Dentist in Utah Award</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAIN-AGITATION SECTION -->
+  <section class="section pain-section">
+    <div class="section-inner">
+      <div class="text-center fade-up">
+        <span class="section-tag">We Understand the Struggle</span>
+        <h2 class="section-heading">Living With Missing Teeth Is Harder Than You Should Have to Accept</h2>
+        <p class="section-sub">You deserve to eat, laugh, and smile without a second thought. Here is what our patients tell us before they come in.</p>
+      </div>
+      <div class="pain-grid">
+        <div class="pain-card fade-up delay-1">
+          <div class="pain-icon">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          </div>
+          <h3>Avoiding Foods You Love</h3>
+          <p>Steak. Apples. Corn on the cob. Simple pleasures become calculated risks when you have gaps or loose dentures. You should never have to plan your meals around your teeth.</p>
+        </div>
+        <div class="pain-card fade-up delay-2">
+          <div class="pain-icon">
+            <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </div>
+          <h3>Hiding Your Smile in Photos</h3>
+          <p>Covering your mouth. Skipping family pictures. Feeling self-conscious in meetings or on dates. Tooth loss chips away at your confidence far beyond your mouth.</p>
+        </div>
+        <div class="pain-card fade-up delay-3">
+          <div class="pain-icon">
+            <svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+          </div>
+          <h3>Worried About the Cost</h3>
+          <p>Dental implants sound expensive, and most offices are not upfront about pricing. You should know exactly what you are getting into before you walk through the door.</p>
+        </div>
+        <div class="pain-card fade-up delay-4">
+          <div class="pain-icon">
+            <svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          </div>
+          <h3>Past Dental Experiences That Left a Mark</h3>
+          <p>You came away from a previous dentist feeling rushed, judged, or in more pain than necessary. That kind of experience makes the idea of coming back feel impossible. We hear this all the time, and we take it seriously.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOLUTION SECTION -->
+  <section class="section solution-section">
+    <div class="section-inner">
+      <div class="solution-grid">
+        <div class="solution-copy fade-up">
+          <span class="section-tag">Our Approach</span>
+          <h2 class="section-heading">A Different Kind of Dental Practice</h2>
+          <p>At Velux Dental, we built a practice around the patients who have been let down before. Every consultation starts with listening. Every treatment plan starts with honesty about what you actually need, what it will cost, and what your life looks like on the other side.</p>
+          <p>We specialize in dental implants and full-mouth rehabilitations because we know what it means to give someone their confidence back. Our team of three specialist dentists, with memberships in the American Academy of Implant Dentistry and the Academy of General Dentistry, handles everything in-house.</p>
+          <p>No referrals. No surprises. No rushing you through a decision that changes your life.</p>
+        </div>
+        <div class="solution-visual fade-up delay-2">
+          <h4>What Sets Velux Dental Apart</h4>
+          <ul class="solution-list">
+            <li>
+              <div class="check-icon"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>
+              Same-day treatment available for urgent cases
+            </li>
+            <li>
+              <div class="check-icon"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>
+              Extended hours to fit your schedule
+            </li>
+            <li>
+              <div class="check-icon"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>
+              Flexible financing so cost is never the barrier
+            </li>
+            <li>
+              <div class="check-icon"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>
+              All-on-4, All-on-6, and snap-in implant options
+            </li>
+            <li>
+              <div class="check-icon"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>
+              Multiple "Best Dentist in Utah" award recipients on staff
+            </li>
+            <li>
+              <div class="check-icon"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>
+              Two convenient Utah locations: Salt Lake City and Syracuse
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BENEFITS -->
+  <section class="section benefits-section">
+    <div class="section-inner">
+      <div class="text-center fade-up">
+        <span class="section-tag">What You Gain</span>
+        <h2 class="section-heading">Your Life After Dental Implants</h2>
+        <p class="section-sub">This is what our patients consistently tell us changes for them after treatment.</p>
+      </div>
+      <div class="benefits-grid" style="margin-top: 48px;">
+        <div class="benefit-row fade-up delay-1">
+          <div class="benefit-num">01</div>
+          <div class="benefit-content">
+            <h4>Eat everything on the menu again</h4>
+            <p>Implants function and feel like natural teeth. Bite into anything without hesitation, discomfort, or planning around your limitations.</p>
+          </div>
+        </div>
+        <div class="benefit-row fade-up delay-2">
+          <div class="benefit-num">02</div>
+          <div class="benefit-content">
+            <h4>Smile without thinking twice</h4>
+            <p>Natural-looking results that match your existing teeth. Most patients tell us they forget they ever had a gap.</p>
+          </div>
+        </div>
+        <div class="benefit-row fade-up delay-3">
+          <div class="benefit-num">03</div>
+          <div class="benefit-content">
+            <h4>Stop the bone loss before it gets worse</h4>
+            <p>Missing teeth cause the jaw bone beneath to deteriorate over time. Implants are the only tooth replacement that preserves your bone structure long-term.</p>
+          </div>
+        </div>
+        <div class="benefit-row fade-up delay-4">
+          <div class="benefit-num">04</div>
+          <div class="benefit-content">
+            <h4>A permanent solution, not a temporary patch</h4>
+            <p>With proper care, implants last decades. No refitting, no adhesive, no worrying about slippage. One investment that pays you back every single day.</p>
+          </div>
+        </div>
+        <div class="benefit-row fade-up delay-1">
+          <div class="benefit-num">05</div>
+          <div class="benefit-content">
+            <h4>Clear pricing with flexible financing</h4>
+            <p>We walk you through exact costs in your consultation. Most patients are surprised by how manageable monthly payments can be.</p>
+          </div>
+        </div>
+        <div class="benefit-row fade-up delay-2">
+          <div class="benefit-num">06</div>
+          <div class="benefit-content">
+            <h4>A team that treats you like family</h4>
+            <p>Short wait times, honest communication, and a staff that remembers your name. This is the experience every dental visit should be.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="section testimonials-section">
+    <div class="section-inner">
+      <div class="text-center fade-up">
+        <span class="section-tag">Real Patients, Real Results</span>
+        <h2 class="section-heading">What Our Patients Say</h2>
+        <p class="section-sub">These are real quotes from real patients. We have not changed a word.</p>
+      </div>
+      <div class="testimonials-grid" style="margin-top: 48px;">
+
+        <div class="testimonial-card fade-up delay-1">
+          <div class="stars"><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div></div>
+          <p class="testimonial-quote">Dr. Allred has single-handedly transformed the experience into something positive and reassuring.</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">YR</div>
+            <div>
+              <div class="author-name">Yvonne R.</div>
+              <div class="author-detail">Velux Dental Patient</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card fade-up delay-2">
+          <div class="stars"><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div></div>
+          <p class="testimonial-quote">I genuinely can say I didn't feel any pain during the procedures and I felt fully supported.</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">KM</div>
+            <div>
+              <div class="author-name">Kate M.</div>
+              <div class="author-detail">Velux Dental Patient</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card fade-up delay-3">
+          <div class="stars"><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div></div>
+          <p class="testimonial-quote">The best dentists EVER. I absolutely love my new teeth!</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">GA</div>
+            <div>
+              <div class="author-name">Gloria A.</div>
+              <div class="author-detail">Velux Dental Patient</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card fade-up delay-1">
+          <div class="stars"><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div></div>
+          <p class="testimonial-quote">I couldn't have asked for a more capable, caring, and compassionate team of professionals.</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">VC</div>
+            <div>
+              <div class="author-name">Valeri C.</div>
+              <div class="author-detail">Velux Dental Patient</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card fade-up delay-2">
+          <div class="stars"><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div></div>
+          <p class="testimonial-quote">Dr. Palmer and his team are exceptional! They make you feel like their top priority.</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">MN</div>
+            <div>
+              <div class="author-name">Madison N.</div>
+              <div class="author-detail">Velux Dental Patient</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card fade-up delay-3">
+          <div class="stars"><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div></div>
+          <p class="testimonial-quote">Dr. Allred was my dentist and let me tell you, he is the best dentist I have ever worked with.</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">MG</div>
+            <div>
+              <div class="author-name">Michelle G.</div>
+              <div class="author-detail">Velux Dental Patient</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- AUTHORITY SECTION -->
+  <section class="section authority-section">
+    <div class="section-inner">
+      <div class="authority-grid">
+        <div class="doctor-photo fade-up">
+          <img
+            src="https://cdn.prod.website-files.com/662fd24e7d7b3600952d6682/669afebe1f3468a6aedf0917_dr-palmer-home-02.webp"
+            alt="Dr. Robert Palmer, DDS"
+          />
+        </div>
+        <div class="doctor-copy fade-up delay-2">
+          <span class="section-tag">Meet Your Doctor</span>
+          <h2 class="doctor-name">Dr. Robert Palmer, DDS</h2>
+          <p class="doctor-creds">DDS, American Academy of Implant Dentistry, Academy of General Dentistry, Utah Dental Association</p>
+          <p class="doctor-bio">Dr. Palmer has been restoring smiles in Utah for over 16 years. He completed the American Academy of Implant Dentistry Maxicourse residency, one of the most rigorous implant training programs in the country, and has been recognized multiple times as one of Utah's Best Dentists by City Weekly readers.</p>
+          <p class="doctor-bio">What drives him is simple: most people come in having been let down somewhere else. He built Velux Dental around changing that experience, with honest treatment plans, transparent pricing, and a team that genuinely cares about the person in the chair, not just the procedure.</p>
+          <div class="credential-chips">
+            <span class="chip">ADA Member</span>
+            <span class="chip">AAID Member</span>
+            <span class="chip">AGD Member</span>
+            <span class="chip">16+ Years Experience</span>
+            <span class="chip">Best Dentist in Utah</span>
+            <span class="chip">All-on-4 Specialist</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="final-cta-section" id="book">
+    <div class="final-cta-inner">
+      <div class="fade-up">
+        <span class="section-tag">Take the First Step</span>
+        <h2 class="final-cta-heading">Your New Smile Is One Conversation Away</h2>
+        <p class="final-cta-sub">We do not do hard sells. We do not rush you. Your free consultation is a genuine conversation about your situation, your options, and what the path forward looks like for you.</p>
+        <p class="urgency-note">We only have a limited number of consultation slots available each week.</p>
+        <a href="https://www.veluxdental.com/" class="btn-gold">Book Your Free Consultation</a>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-card fade-up delay-1">
+          <div class="step-number">1</div>
+          <div class="step-title">Book Your Spot</div>
+          <p class="step-desc">Click above and choose a time that works for you. Same-week appointments are usually available.</p>
+        </div>
+        <div class="step-card fade-up delay-2">
+          <div class="step-number">2</div>
+          <div class="step-title">Your Free Assessment</div>
+          <p class="step-desc">We review your situation, take any necessary imaging, and walk you through exactly what we see, in plain language.</p>
+        </div>
+        <div class="step-card fade-up delay-3">
+          <div class="step-number">3</div>
+          <div class="step-title">Your Custom Plan</div>
+          <p class="step-desc">You leave with a full treatment plan, transparent pricing, and financing options. Zero pressure to decide on the spot.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <img class="footer-logo" src="https://cdn.prod.website-files.com/662fd24e7d7b3600952d6682/6633a261c7fda13ef94fbdb7_velux-logo-lockup-black.svg" alt="Velux Dental" />
+    <p class="footer-text">
+      Salt Lake City: 223 S 700 E, Salt Lake City, UT 84102 &nbsp;|&nbsp; (435) 216-0978<br>
+      Syracuse: 1562 S 3000 W Ste 125, Syracuse, UT 84075 &nbsp;|&nbsp; (385) 481-3228<br><br>
+      &copy; 2026 Velux Dental. All rights reserved.<br>
+      This page is an informational resource. Results may vary. Individual consultations are required to determine treatment suitability.
+    </p>
+  </footer>
+
+  <!-- SCROLL ANIMATION JS -->
+  <script>
+    (function() {
+      var els = document.querySelectorAll('.fade-up');
+      if (!('IntersectionObserver' in window)) {
+        els.forEach(function(el) { el.classList.add('visible'); });
+        return;
+      }
+      var observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+      els.forEach(function(el) { observer.observe(el); });
+    })();
+  </script>
+
+</body>
+</html>
